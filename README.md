@@ -18,6 +18,24 @@ Question → Planner → SQL agent ⟲ retry on error → Chart agent → Insigh
 
 It runs on **free OpenRouter models**. Each agent has a list of models to try in order, so if one is rate-limited or down, the next one takes over.
 
+## Screenshots
+
+**Ask a question, or pick a suggestion.** The sidebar shows which models each agent uses.
+
+![Home screen with suggested questions and the agent model list](docs/screenshots/1-home.png)
+
+**Watch the agents work.** Each step appears live as the planner, SQL agent, chart agent, insight agent and validator take their turn.
+
+![Agents working on a question, with a live step-by-step timeline](docs/screenshots/2-agents-working.png)
+
+**Get a checked answer.** A short written answer, a chart, the data table and the SQL, with a badge showing whether the validator passed it.
+
+![Finished answer with a validated badge, a revenue chart, and expandable data and SQL](docs/screenshots/3-answer.png)
+
+**See every step.** Open the agent trace to see what each agent did. Click a step to see its output, the SQL it ran, and which model answered.
+
+![Expanded agent trace listing the five completed agent steps above the answer](docs/screenshots/4-agent-trace.png)
+
 ## Setup (Windows PowerShell)
 
 ```powershell

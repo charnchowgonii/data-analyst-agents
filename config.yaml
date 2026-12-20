@@ -1,0 +1,40 @@
+# Which OpenRouter model each agent uses.
+# Each agent tries its models in order; if one fails or is rate-limited, it moves to the next.
+# Free models change often: check https://openrouter.ai/models (filter by price: free)
+# and edit these lists. Switching to a paid model is just changing the ID.
+
+base_url: https://openrouter.ai/api/v1
+temperature: 0.1
+request_timeout: 90       # seconds per model call
+max_sql_attempts: 3       # SQL agent retries when a query fails
+max_revisions: 1          # how many times the validator can send work back
+
+agents:
+  planner:
+    models:
+      - z-ai/glm-5.3:free
+      - nvidia/nemotron-3.5-super-vl:free
+      - recursive/flint-v1.1:free
+  sql:
+    models:
+      - z-ai/glm-5.3:free
+      - nvidia/nemotron-3.5-super-vl:free
+      - recursive/flint-v1.1:free
+      - prime-intellect/intellect-4:free   # slow, last resort
+  chart:
+    models:
+      - nvidia/nemotron-3.5-super-vl:free
+      - nvidia/nemotron-3.5-lightning:free
+      - z-ai/glm-5.3:free
+  insight:
+    models:
+      - nvidia/nemotron-3.5-super-vl:free
+      - z-ai/glm-5.3:free
+      - recursive/flint-v1.1:free
+  validator:
+    # Deliberately a different model family from the SQL agent,
+    # so it doesn't repeat the same mistakes.
+    models:
+      - nvidia/nemotron-3.5-super-vl:free
+      - nvidia/nemotron-3.5-lightning:free
+      - recursive/flint-v1.1:free
